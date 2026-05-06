@@ -8,6 +8,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
 
+use flume::Sender;
 use futures::stream::{SplitSink, Stream};
 use futures::task::{noop_waker_ref, Context, Poll};
 use futures::{SinkExt, StreamExt};
@@ -519,6 +520,31 @@ impl WebSocketClient {
             }
         }
 
+        Ok(())
+    }
+
+    /// Reads messages from the WebSocket stream asynchronously and forwards each parsed result to
+    /// `tx`.
+    ///
+    /// Unlike [`Self::fetch_async`], this waits on the stream with [`StreamExt::next`], so the
+    /// task sleeps until data arrives instead of busy-looping.
+    ///
+    /// Messages that [`Self::process_message`] maps to `None` (for example ping/pong frames) are
+    /// skipped and not sent.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`flume::SendError`] when all receivers for `tx` have been dropped.
+    pub async fn fetch_into_flume(
+        &self,
+        stream: &mut EndpointStream,
+        tx: Sender<CbResult<Message>>,
+    ) -> Result<(), flume::SendError<CbResult<Message>>> {
+        while let Some(message) = stream.next().await {
+            if let Some(result) = Self::process_message(message) {
+                tx.send_async(result).await?;
+            }
+        }
         Ok(())
     }
 
