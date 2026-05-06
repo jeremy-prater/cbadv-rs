@@ -177,7 +177,7 @@ pub struct ConvertQuoteRequest {
     pub from_account: String,
     /// The currency of the account to convert to, e.g. USDC
     pub to_account: String,
-    /// The amount to convert in the currency of the from_account.
+    /// The amount to convert in the currency of the `from_account`.
     #[serde_as(as = "DisplayFromStr")]
     pub amount: f64,
     /// Trade incentive to waive trade fees.

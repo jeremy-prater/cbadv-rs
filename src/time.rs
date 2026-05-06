@@ -116,7 +116,7 @@ impl Span {
     /// blocks of time should be.
     ///
     /// * NOTE: `start` should be oldest of the two timestamps. `end` should be most recent.
-    ///         dinosaurs -> start -> end -> now
+    ///   dinosaurs -> start -> end -> now
     ///
     /// # Arguments
     ///

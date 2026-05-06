@@ -92,7 +92,7 @@ pub struct StopLimitGtc {
     /// Price at which the order should trigger - if stop direction is Up, then the order will trigger when the last trade price goes above this, otherwise order will trigger when last trade price goes below this price.
     #[serde_as(as = "DisplayFromStr")]
     pub stop_price: f64,
-    /// Possible values: [UNKNOWN_STOP_DIRECTION, STOP_DIRECTION_STOP_UP, STOP_DIRECTION_STOP_DOWN]
+    /// Possible values: [`UNKNOWN_STOP_DIRECTION`, `STOP_DIRECTION_STOP_UP`, `STOP_DIRECTION_STOP_DOWN`]
     pub stop_direction: StopDirection,
 }
 
@@ -111,7 +111,7 @@ pub struct StopLimitGtd {
     pub stop_price: f64,
     /// Time at which the order should be cancelled if it's not filled.
     pub end_time: String,
-    /// Possible values: [UNKNOWN_STOP_DIRECTION, STOP_DIRECTION_STOP_UP, STOP_DIRECTION_STOP_DOWN]
+    /// Possible values: [`UNKNOWN_STOP_DIRECTION`, `STOP_DIRECTION_STOP_UP`, `STOP_DIRECTION_STOP_DOWN`]
     pub stop_direction: StopDirection,
 }
 
@@ -175,11 +175,11 @@ pub struct Order {
     pub product_id: String,
     /// The id of the User owning this Order.
     pub user_id: String,
-    /// Possible values: [UNKNOWN_ORDER_SIDE, BUY, SELL]
+    /// Possible values: [`UNKNOWN_ORDER_SIDE`, BUY, SELL]
     pub side: OrderSide,
-    /// Possible values: [OPEN, FILLED, CANCELLED, EXPIRED, FAILED, UNKNOWN_ORDER_STATUS]
+    /// Possible values: [OPEN, FILLED, CANCELLED, EXPIRED, FAILED, `UNKNOWN_ORDER_STATUS`]
     pub status: OrderStatus,
-    /// Possible values: [UNKNOWN_TIME_IN_FORCE, GOOD_UNTIL_DATE_TIME, GOOD_UNTIL_CANCELLED, IMMEDIATE_OR_CANCEL, FILL_OR_KILL]
+    /// Possible values: [`UNKNOWN_TIME_IN_FORCE`, `GOOD_UNTIL_DATE_TIME`, `GOOD_UNTIL_CANCELLED`, `IMMEDIATE_OR_CANCEL`, `FILL_OR_KILL`]
     pub time_in_force: TimeInForce,
     /// Timestamp for when the order was created.
     pub created_time: String,
@@ -217,15 +217,15 @@ pub struct Order {
     pub total_fees: f64,
     /// Whether the order size includes fees.
     pub size_inclusive_of_fees: bool,
-    /// Derived field: filled_value + total_fees for buy orders and filled_value - total_fees for sell orders.
+    /// Derived field: `filled_value` + `total_fees` for buy orders and `filled_value` - `total_fees` for sell orders.
     #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
     #[serde(default)]
     pub total_value_after_fees: f64,
-    /// Possible values: \[UNKNOWN_TRIGGER_STATUS, INVALID_ORDER_TYPE, STOP_PENDING, STOP_TRIGGERED\]
+    /// Possible values: \[`UNKNOWN_TRIGGER_STATUS`, `INVALID_ORDER_TYPE`, `STOP_PENDING`, `STOP_TRIGGERED`\]
     pub trigger_status: TriggerStatus,
-    /// Possible values: \[UNKNOWN_ORDER_TYPE, MARKET, LIMIT, STOP, STOP_LIMIT\]
+    /// Possible values: \[`UNKNOWN_ORDER_TYPE`, MARKET, LIMIT, STOP, `STOP_LIMIT`\]
     pub order_type: OrderType,
-    /// Possible values: \[REJECT_REASON_UNSPECIFIED\]
+    /// Possible values: \[`REJECT_REASON_UNSPECIFIED`\]
     pub reject_reason: RejectReason,
     /// True if the order is fully filled, false otherwise.
     pub settled: bool,
@@ -245,7 +245,7 @@ pub struct Order {
 pub struct Fill {
     /// Unique identifier for the fill.
     pub entry_id: String,
-    /// Id of the fill -- unique for all `FILL` trade_types but not unique for adjusted fills.
+    /// Id of the fill -- unique for all `FILL` `trade_types` but not unique for adjusted fills.
     pub trade_id: String,
     /// Id of the order the fill belongs to.
     pub order_id: String,
@@ -268,13 +268,13 @@ pub struct Fill {
     pub product_id: String,
     /// Time at which this fill was posted.
     pub sequence_timestamp: String,
-    /// Possible values: [UNKNOWN_LIQUIDITY_INDICATOR, MAKER, TAKER]
+    /// Possible values: [`UNKNOWN_LIQUIDITY_INDICATOR`, MAKER, TAKER]
     pub liquidity_indicator: String,
     /// Whether the order was placed with quote currency.
     pub size_in_quote: bool,
     /// User that placed the order the fill belongs to.
     pub user_id: String,
-    /// Possible values: [UNKNOWN_ORDER_SIDE, BUY, SELL]
+    /// Possible values: [`UNKNOWN_ORDER_SIDE`, BUY, SELL]
     pub side: OrderSide,
 }
 

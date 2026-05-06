@@ -329,7 +329,7 @@ pub struct Trade {
     pub size: f64,
     /// The time of the trade.
     pub time: String,
-    /// Possible values: [UNKNOWN_ORDER_SIDE, BUY, SELL]
+    /// Possible values: [`UNKNOWN_ORDER_SIDE`, BUY, SELL]
     pub side: OrderSide,
     /// The exchange where the trade was placed.
     pub exchange: String,
