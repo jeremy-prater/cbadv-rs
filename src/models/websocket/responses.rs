@@ -120,25 +120,32 @@ pub struct TickerUpdate {
     /// Product ID (Pair, ex 'BTC-USD')
     pub product_id: String,
     /// Current price for the product.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
+    #[serde(default)]
     pub price: f64,
     /// 24hr Volume for the product.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
+    #[serde(default)]
     pub volume_24_h: f64,
     /// 24hr Lowest price.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
+    #[serde(default)]
     pub low_24_h: f64,
     /// 24hr Highest price.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
+    #[serde(default)]
     pub high_24_h: f64,
     /// 52w (52 weeks) Lowest price.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
+    #[serde(default)]
     pub low_52_w: f64,
     /// 52w (52 weeks) Highest price.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
+    #[serde(default)]
     pub high_52_w: f64,
     /// 24hr Price percentage change.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde_as(as = "DefaultOnError<DisplayFromStr>")]
+    #[serde(default)]
     pub price_percent_chg_24_h: f64,
 }
 
